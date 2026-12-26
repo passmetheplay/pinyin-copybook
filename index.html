@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>带拼音田字格 / 米字格 A4 字帖生成器 · pinyin-copybook</title>
+  <meta name="description" content="零依赖纯前端带拼音田字格与米字格 A4 练字字帖生成器，内置小学 1–6 年级 12 册示例字库，支持描红数量、格线配色、自动分页与无水印打印。">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">田</span>
+        <div>
+          <h1>pinyin-copybook</h1>
+          <p>零依赖纯前端带拼音田字格 / 米字格 A4 字帖生成器</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-ghost" href="https://xiaomiao.englishserver.cloud/zitie.html" target="_blank" rel="noopener noreferrer">在线版</a>
+        <a class="btn btn-ghost" href="https://github.com/passmetheplay/pinyin-copybook" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button type="button" id="btn-print" class="btn btn-primary">一键打印 A4 字帖</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="controls no-print" aria-label="字帖排版设置">
+      <div class="control-grid">
+        <label class="field">
+          <span>年级示例字库</span>
+          <select id="grade-select"></select>
+        </label>
+        <label class="field">
+          <span>纸张标题</span>
+          <input type="text" id="title-input" maxlength="36" placeholder="例如：三年级上册 · 生字练写">
+        </label>
+        <label class="field">
+          <span>格子样式</span>
+          <select id="grid-select">
+            <option value="tian" selected>田字格</option>
+            <option value="mi">米字格</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>格线配色</span>
+          <select id="color-select">
+            <option value="red" selected>经典红格</option>
+            <option value="green">护眼绿格</option>
+            <option value="gray">打印浅灰</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>描红数量</span>
+          <select id="trace-select">
+            <option value="1">描 1 个</option>
+            <option value="3" selected>描 3 个</option>
+            <option value="all">全部描红</option>
+            <option value="0">全空白练写</option>
+          </select>
+        </label>
+        <label class="field field-toggle">
+          <span>拼音注音</span>
+          <span class="toggle-line">
+            <input type="checkbox" id="pinyin-toggle" checked>
+            <span>显示带声调拼音</span>
+          </span>
+        </label>
+      </div>
+
+      <label class="field field-wide">
+        <span>练写汉字（支持 1–24 个汉字，超过 12 个自动分第 2 页 A4 打印）</span>
+        <textarea id="text-input" rows="2" placeholder="输入想练习的汉字，非汉字字符会自动过滤"></textarea>
+      </label>
+
+      <div class="meta-bar">
+        <span id="char-status">已识别 0 个汉字 · 共 1 页 A4</span>
+        <span>全部在浏览器本地离线注音与排版，不上传任何输入内容</span>
+      </div>
+    </section>
+
+    <section id="pages" class="pages" aria-label="A4 字帖预览区"></section>
+  </main>
+
+  <footer class="footer no-print">
+    <p>
+      MIT 开源 · 离线拼音注音基于 <code>pinyin-pro</code> ·
+      <a href="https://xiaomiao.englishserver.cloud/zitie.html" target="_blank" rel="noopener noreferrer">小妙字帖在线版</a>
+      ·
+      <a href="https://typing.englishserver.cloud/" target="_blank" rel="noopener noreferrer">小妙打字通</a>
+      ·
+      <a href="https://tingxie.englishserver.cloud/" target="_blank" rel="noopener noreferrer">听写神器</a>
+      ·
+      <a href="https://wordcard.englishserver.cloud/" target="_blank" rel="noopener noreferrer">儿童英语单词卡</a>
+    </p>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
